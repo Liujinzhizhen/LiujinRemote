@@ -2,8 +2,9 @@
 
 当前版本：**6.38.89.228**（versionCode `113889228`）  
 包名：`com.liujin.remote`  
-安装包与完整源码：[GitHub Releases](https://github.com/Liujinzhizhen/LiujinRemote/releases/latest)
+安装包：[dist/LiujinRemote-6.38.89.228.apk](dist/LiujinRemote-6.38.89.228.apk)
 
+![首页](docs/app-page.png)
 
 制作说明：本软件在制作过程中使用了 AI 辅助，包括代码编写、文案整理与测试辅助；最终功能与内容由开发者审核和发布。
 
@@ -19,6 +20,7 @@
 
 ## 执行页面
 
+![执行页](docs/terminal-page.png)
 
 - 进入执行页时只显示启动、日志和配对三张卡片；软件开关卡片在上滑后渐显，紧邻配对卡片下方 8dp。
 - 软件开关卡片没有状态圆灯，按钮靠卡片左侧；开启显示对勾，关闭显示感叹号。
@@ -28,6 +30,7 @@
 
 配对弹窗中的完整 ADB 指令可长按复制，指令下方有划线提示；点击「复制指令」可一次复制所有配对 ADB 指令：
 
+![配对弹窗](docs/pc-binding-guide.png)
 
 ## 局域网远程
 
@@ -57,6 +60,7 @@ python tools\liujin_remote_client.py notify "Test" "Sent from the computer"
 
 ## 背景主题
 
+![简约背景预览](docs/simple-backgrounds-preview.png)
 
 - **白色（白天）**：明亮的白色系背景。
 - **银色**：金属质感的银灰色背景，需要手动选择。
@@ -67,7 +71,9 @@ python tools\liujin_remote_client.py notify "Test" "Sent from the computer"
 - 使用插画背景时，背景主题选择变灰不可用；背景主题只影响简约背景。
 - 主题切换时有淡入淡出效果。
 
+![背景主题选择](docs/background-theme-dialog.png)
 
+设置页背景预览：[白色](docs/settings-simple-white.png) · [银色](docs/settings-simple-silver.png) · [灰色](docs/settings-simple-gray.png) · [黑色](docs/settings-simple-black.png)
 
 ## 设置页面
 
@@ -77,10 +83,8 @@ python tools\liujin_remote_client.py notify "Test" "Sent from the computer"
 
 ## 安装
 
-从 [GitHub Releases](https://github.com/Liujinzhizhen/LiujinRemote/releases/latest) 下载 `LiujinRemote-6.38.89.228.apk` 与完整源码包，然后执行：
-
 ```powershell
-adb install -r "LiujinRemote-6.38.89.228.apk"
+adb install -r "dist/LiujinRemote-6.38.89.228.apk"
 ```
 
 覆盖升级请使用相同签名。
@@ -107,8 +111,7 @@ adb install -r "LiujinRemote-6.38.89.228.apk"
 
 ## 校验信息
 
-- APK：`LiujinRemote-6.38.89.228.apk`（Release 附件）
+- APK：`dist\LiujinRemote-6.38.89.228.apk`
 - 大小：15,143,220 字节
 - SHA-256：`7A6EB42693A1E663C8710BC60169326975EFA466B4D54A33E01D87844A7E2C22`
 - 签名：APK Signature Scheme v3（单一签名者，证书 SHA-256 `a0ff52ee62e0d37f9c28f5c73d5d6b43d15e6664d8fc4670f260ee459bdfcf8e`）
-- 完整源码、文档和图片：`LiujinRemote-6.38.89.228-source.zip`（Release 附件）

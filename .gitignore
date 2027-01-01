@@ -1,0 +1,13 @@
+# Local signing material: never commit the keystore or its passwords.
+/keystore/
+/security/mapping/
+
+# Local build logs and caches.
+/build-log.txt
+*.log
+__pycache__/
+*.pyc
+
+# Local editor and OS files.
+.DS_Store
+Thumbs.db

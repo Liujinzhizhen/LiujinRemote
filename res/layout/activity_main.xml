@@ -1,0 +1,818 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/page_background">
+
+    <!-- 全屏铺满背景：cover 裁剪，按主角位置对齐，不出现留白/黑边 -->
+    <com.liujin.remote.CoverImageView
+        android:id="@+id/pageImage"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/page_image_description" />
+
+    <View
+        android:id="@+id/scrimTop"
+        android:layout_width="match_parent"
+        android:layout_height="132dp"
+        android:layout_gravity="top"
+        android:background="@drawable/scrim_top" />
+
+    <View
+        android:id="@+id/scrimBottom"
+        android:layout_width="match_parent"
+        android:layout_height="220dp"
+        android:layout_gravity="bottom"
+        android:background="@drawable/scrim_bottom" />
+
+    <com.liujin.remote.CoverImageView
+        android:id="@+id/terminalPageImage"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/terminal_page_image_description"
+        android:visibility="invisible" />
+
+    <com.liujin.remote.CoverImageView
+        android:id="@+id/permissionPageImage"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/permission_page_image_description"
+        android:visibility="invisible" />
+
+    <com.liujin.remote.CoverImageView
+        android:id="@+id/settingsPageImage"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/settings_page_image_description"
+        android:visibility="invisible" />
+
+    <!-- 底部区域：上面是原页面文字（紧贴卡片），下面是放大的图片1样式卡片 -->
+    <LinearLayout
+        android:id="@+id/bottomGroup"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="vertical"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:paddingBottom="12dp">
+
+        <!-- 首页标题与资料卡的占位区域；设置页作者卡覆盖在同一位置 -->
+        <FrameLayout
+            android:id="@+id/headerArea"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:id="@+id/homeHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:orientation="vertical">
+
+        <!-- 原页面文字：无背景、无底板，贴紧下方卡片 -->
+        <LinearLayout
+            android:id="@+id/titleBox"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="48dp"
+            android:orientation="vertical">
+
+            <View
+                android:layout_width="30dp"
+                android:layout_height="2dp"
+                android:layout_marginBottom="12dp"
+                android:background="@color/gold" />
+
+            <com.liujin.remote.OutlinedTextView
+                android:id="@+id/titleOutline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.05"
+                android:text="@string/app_name"
+                android:textColor="#FFFFFF"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+
+            <com.liujin.remote.OutlinedTextView
+                android:id="@+id/versionText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.08"
+                android:text="v6.38.89.228 · Android 12–17"
+                android:textColor="#D9FFFFFF"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- 与图片1相同的资料卡（已放大），紧贴在文字下方 -->
+            <LinearLayout
+                android:id="@+id/profileRow"
+                android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="0.031" />
+
+            <LinearLayout
+                android:id="@+id/profileCard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.84"
+                android:background="@drawable/bg_profile_card"
+                android:gravity="center_vertical"
+                android:minHeight="112dp"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingTop="16dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="16dp">
+
+                <ImageView
+                    android:id="@+id/avatarView"
+                    android:layout_width="68dp"
+                    android:layout_height="68dp"
+                    android:background="@drawable/bg_avatar_round"
+                    android:clipToOutline="true"
+                    android:contentDescription="@string/avatar_description"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/avatar_portrait" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:fontFamily="sans-serif-medium"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.03"
+                        android:maxLines="1"
+                        android:text="@string/app_name"
+                        android:textColor="@color/text_dark"
+                        android:textSize="26sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="@string/card_subtitle"
+                        android:textColor="@color/text_muted"
+                        android:textSize="12.5sp" />
+
+                    <TextView
+                        android:id="@+id/cardVersionText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_version_chip_profile"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:paddingStart="10dp"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="10dp"
+                        android:paddingBottom="4dp"
+                android:text="v6.38.89.228 · Android 12–17"
+                        android:textColor="@color/gold_dark"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/f7Tool"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_marginStart="6dp"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:contentDescription="@null"
+                    android:focusable="true"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_f7_tool"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="0.129" />
+        </LinearLayout>
+        </LinearLayout>
+        </FrameLayout>
+
+        <!-- 卡片下方的液态导航栏：玻璃底板 → 指示条 → 图标层 -->
+        <FrameLayout
+            android:id="@+id/navContainer"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="8dp"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <LinearLayout
+                android:id="@+id/navGlassRow"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:paddingStart="40dp"
+                android:paddingEnd="0dp"
+                android:clipChildren="false"
+                android:clipToPadding="false">
+
+                <com.liujin.remote.LiquidGlassView
+                    android:id="@+id/mainNav"
+                    android:layout_width="216dp"
+                    android:layout_height="68dp"
+                    android:layout_marginTop="-12dp" />
+
+                <com.liujin.remote.LiquidGlassView
+                    android:id="@+id/circleNav"
+                    android:layout_width="70dp"
+                    android:layout_height="68dp"
+                    android:layout_marginTop="-12dp"
+                    android:layout_marginStart="-5dp" />
+            </LinearLayout>
+
+            <com.liujin.remote.NavIndicatorView
+                android:id="@+id/navIndicator"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:translationZ="2dp"
+                android:importantForAccessibility="no" />
+
+            <LinearLayout
+                android:id="@+id/navTabsRow"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:paddingStart="40dp"
+                android:paddingEnd="0dp">
+
+                <FrameLayout
+                    android:id="@+id/tabHome"
+                    android:layout_width="72dp"
+                    android:layout_height="match_parent"
+                    android:clickable="true"
+                    android:contentDescription="@string/nav_home"
+                    android:focusable="true">
+
+                    <com.liujin.remote.DepthIconView
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_nav_home" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/tabTerminal"
+                    android:layout_width="72dp"
+                    android:layout_height="match_parent"
+                    android:clickable="true"
+                    android:contentDescription="@string/nav_terminal"
+                    android:focusable="true">
+
+                    <com.liujin.remote.DepthIconView
+                        android:layout_width="39dp"
+                        android:layout_height="26dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_nav_terminal" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/tabBadge"
+                    android:layout_width="72dp"
+                    android:layout_height="match_parent"
+                    android:clickable="true"
+                    android:contentDescription="@string/nav_badge"
+                    android:focusable="true">
+
+                    <com.liujin.remote.DepthIconView
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_nav_verified" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/tabGear"
+                    android:layout_width="44dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="8dp"
+                    android:clickable="true"
+                    android:contentDescription="@string/nav_gear"
+                    android:focusable="true">
+
+                    <com.liujin.remote.DepthIconView
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_nav_gear" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <!-- 选中态图标副本：层级高于指示条，放大外凸 -->
+            <LinearLayout
+                android:id="@+id/navActiveRow"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:paddingStart="40dp"
+                android:paddingEnd="0dp"
+                android:translationZ="3dp"
+                android:importantForAccessibility="no">
+
+                <FrameLayout
+                    android:layout_width="72dp"
+                    android:layout_height="match_parent">
+
+                    <com.liujin.remote.DepthIconView
+                        android:id="@+id/activeIconHome"
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_nav_home" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:layout_width="72dp"
+                    android:layout_height="match_parent">
+
+                    <com.liujin.remote.DepthIconView
+                        android:id="@+id/activeIconTerminal"
+                        android:layout_width="39dp"
+                        android:layout_height="26dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_nav_terminal"
+                        android:visibility="invisible" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:layout_width="72dp"
+                    android:layout_height="match_parent">
+
+                    <com.liujin.remote.DepthIconView
+                        android:id="@+id/activeIconBadge"
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_nav_verified"
+                        android:visibility="invisible" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:layout_width="44dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="8dp">
+
+                    <com.liujin.remote.DepthIconView
+                        android:id="@+id/activeIconGear"
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_nav_gear"
+                        android:visibility="invisible" />
+                </FrameLayout>
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- 设置页作者卡：沿用首页卡片的背景、宽度与高度；左侧作者图，右侧只有作者名和更新入口 -->
+    <LinearLayout
+        android:id="@+id/settingsCardRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:orientation="horizontal"
+            android:paddingStart="0dp"
+        android:paddingTop="24dp"
+        android:paddingEnd="24dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/settingsCardStack"
+            android:layout_width="346dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/settingsAuthorCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_profile_card"
+            android:gravity="center_vertical"
+            android:minHeight="112dp"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingTop="14dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="14dp">
+
+            <ImageView
+                android:id="@+id/authorAvatar"
+                android:layout_width="76dp"
+                android:layout_height="76dp"
+                android:layout_marginEnd="14dp"
+                android:background="@drawable/bg_avatar_round"
+                android:clipToOutline="true"
+                android:contentDescription="@string/author_avatar_description"
+                android:scaleType="centerCrop"
+                android:src="@drawable/author_portrait" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_vertical"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="0.02"
+                    android:maxLines="1"
+                    android:text="@string/settings_author"
+                    android:textColor="@color/text_dark"
+                    android:textSize="26sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/updateLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_update_link"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:includeFontPadding="false"
+                    android:paddingStart="8dp"
+                    android:paddingTop="5dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="5dp"
+                    android:text="@string/settings_update"
+                    android:textColor="@color/gold_dark"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/f7Mark"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:includeFontPadding="false"
+                    android:textColor="#FF8C6B38"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+            <!-- 2号卡片：位于大卡片下方，左边对齐、右侧略短，高度略低，间隔8dp -->
+            <LinearLayout
+                android:id="@+id/settingsSmallCard"
+                android:layout_width="match_parent"
+                android:layout_height="96dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="24dp"
+                android:background="@drawable/bg_profile_card"
+                android:gravity="center_vertical|start"
+                android:orientation="vertical"
+                android:paddingStart="28dp"
+                android:paddingEnd="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="22dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/settingsInternetIcon"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:contentDescription="互联网语言设置"
+                        android:focusable="true"
+                        android:src="@drawable/ic_settings_internet" />
+
+                    <ImageView
+                        android:id="@+id/settingsMoonIcon"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_marginStart="12dp"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:contentDescription="@string/bg_theme_description"
+                        android:focusable="true"
+                        android:src="@drawable/ic_settings_moon" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="22dp"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/settingsMegaphoneIcon"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:contentDescription="@string/megaphone_description"
+                        android:focusable="true"
+                        android:src="@drawable/ic_settings_megaphone" />
+
+                    <!-- The document icon sits before the LAN icon; the LAN
+                         icon must remain the last icon in this row. -->
+                    <ImageView
+                        android:id="@+id/settingsDocumentIcon"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_marginStart="12dp"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:contentDescription="@string/tutorial_description"
+                        android:focusable="true"
+                        android:src="@drawable/ic_settings_document" />
+
+                    <ImageView
+                        android:id="@+id/settingsLanIcon"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_marginStart="12dp"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:contentDescription="@string/lan_description"
+                        android:focusable="true"
+                        android:src="@drawable/ic_settings_lan" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- 执行页面：可滚动；两张卡片按首页资料卡的左边与底边对齐 -->
+    <com.liujin.remote.TerminalPanel
+        android:id="@+id/terminalActionRow"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:scrollbars="none"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/terminalContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/terminalCardStack"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/terminalActionCard"
+            android:layout_width="match_parent"
+            android:layout_height="84dp"
+            android:layout_marginEnd="40dp"
+            android:background="@drawable/dialog_glass_bg"
+            android:clickable="false"
+            android:clipToOutline="true"
+            android:clipToPadding="false"
+            android:focusable="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp">
+
+            <View
+                android:id="@+id/terminalStatusLight"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:background="@drawable/bg_status_off"
+                android:importantForAccessibility="no" />
+
+            <FrameLayout
+                android:id="@+id/terminalPlayPill"
+                android:layout_width="102dp"
+                android:layout_height="52dp"
+                android:layout_marginStart="16dp"
+                android:background="@drawable/bg_execution_pill"
+                android:clickable="true"
+                android:clipToOutline="true"
+                android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground">
+
+                <ImageView
+                    android:id="@+id/terminalPlayArrow"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="20dp"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_execution_play" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/terminalLogCard"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/dialog_glass_bg"
+            android:orientation="vertical"
+            android:paddingStart="22dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="22dp"
+            android:paddingBottom="14dp">
+
+            <TextView
+                android:id="@+id/terminalLogTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="false"
+                android:text="@string/terminal_log_title"
+                android:textColor="#FFF2F2F2"
+                android:textSize="23sp" />
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="12dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_terminal_log_panel"
+                android:fillViewport="true"
+                android:nestedScrollingEnabled="true"
+                android:scrollbars="none">
+
+                <TextView
+                    android:id="@+id/terminalLogText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
+                    android:lineSpacingExtra="3dp"
+                    android:padding="16dp"
+                    android:text="@string/terminal_log_inactive"
+                    android:textColor="#E6F2F2F2"
+                    android:textSize="12sp" />
+            </ScrollView>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/terminalPairCard"
+            android:layout_width="match_parent"
+            android:layout_height="84dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/dialog_glass_bg"
+            android:clickable="true"
+            android:clipToOutline="true"
+            android:clipToPadding="false"
+            android:contentDescription="@string/terminal_pair_card_off"
+            android:focusable="true"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp">
+
+            <View
+                android:id="@+id/terminalPairStatusLight"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:background="@drawable/bg_status_off"
+                android:importantForAccessibility="no" />
+
+            <FrameLayout
+                android:id="@+id/terminalPairPill"
+                android:layout_width="102dp"
+                android:layout_height="52dp"
+                android:layout_marginStart="16dp"
+                android:background="@drawable/bg_execution_pill"
+                android:clickable="true"
+                android:clipToOutline="true"
+                android:contentDescription="@string/terminal_pair_button_off"
+                android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground">
+
+                <ImageView
+                    android:id="@+id/terminalPairIcon"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="20dp"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_execution_pair" />
+            </FrameLayout>
+        </LinearLayout>
+
+
+        </LinearLayout>
+
+        <!--
+            Future extra terminal cards can still use this area; when it is
+            empty (the current layout), non-scrollable blank space is not
+            reserved between the main cards.
+        -->
+        <View
+            android:id="@+id/terminalMoreGap"
+            android:layout_width="match_parent"
+            android:layout_height="0dp" />
+
+        <LinearLayout
+            android:id="@+id/terminalMoreStack"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:alpha="0"
+            android:orientation="vertical"
+            android:visibility="invisible">
+
+            <LinearLayout
+                android:id="@+id/terminalSoftwareCard"
+                android:layout_width="match_parent"
+                android:layout_height="84dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/dialog_glass_bg"
+                android:clickable="true"
+                android:clipToOutline="true"
+                android:contentDescription="@string/terminal_software_card_off"
+                android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp">
+
+                <FrameLayout
+                    android:id="@+id/terminalSoftwarePill"
+                    android:layout_width="102dp"
+                    android:layout_height="52dp"
+                    android:background="@drawable/bg_execution_pill"
+                    android:clickable="true"
+                    android:clipToOutline="true"
+                    android:contentDescription="@string/terminal_software_button_off"
+                    android:focusable="true"
+                    android:foreground="?android:attr/selectableItemBackground">
+
+                    <ImageView
+                        android:id="@+id/terminalSoftwareIcon"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="start|center_vertical"
+                        android:layout_marginStart="20dp"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_execution_alert" />
+                </FrameLayout>
+            </LinearLayout>
+        </LinearLayout>
+        </LinearLayout>
+    </com.liujin.remote.TerminalPanel>
+
+    <com.liujin.remote.PermissionPanel
+        android:id="@+id/permissionPanel"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        android:clipToPadding="true"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        android:overScrollMode="never" />
+
+</FrameLayout>

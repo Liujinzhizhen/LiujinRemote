@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="440"
+    android:interpolator="@android:anim/accelerate_interpolator">
+    <!-- First compress the dialog toward its bottom edge so it visibly folds
+         into the lower band; only then let the folded card drop away. -->
+    <scale
+        android:duration="440"
+        android:fromXScale="1.0"
+        android:fromYScale="1.0"
+        android:interpolator="@android:anim/accelerate_interpolator"
+        android:pivotX="50%"
+        android:pivotY="100%"
+        android:toXScale="0.78"
+        android:toYScale="0.10" />
+    <translate
+        android:duration="300"
+        android:fromYDelta="0"
+        android:interpolator="@android:anim/accelerate_interpolator"
+        android:startOffset="140"
+        android:toYDelta="100%p" />
+    <alpha
+        android:duration="250"
+        android:fromAlpha="1.0"
+        android:interpolator="@android:anim/accelerate_interpolator"
+        android:startOffset="170"
+        android:toAlpha="0.0" />
+</set>
